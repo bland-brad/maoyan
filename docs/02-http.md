@@ -35,7 +35,7 @@ mkdir -p backend/src/main/java/lab/ticket backend/src/main/resources
   <artifactId>ticket</artifactId>
   <version>1.0.0</version>
   <properties>
-    <java.version>17</java.version>
+    <java.version>21</java.version>
     <jjwt.version>0.12.5</jjwt.version>
   </properties>
   <dependencies>

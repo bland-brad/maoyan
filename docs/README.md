@@ -67,7 +67,7 @@ mvn -f backend/pom.xml package
 ## 学习版与原项目的边界
 
 - **参考代码**来自 [Maoyan-Movie-System](https://github.com/Lanthanesthai/Maoyan-Movie-System) 的 `e7b83df` 版本，保留了 `ScheduleService.getAvailableDates` 的编译修复。[源码快照](../_references/Maoyan-Movie-System/) 随仓库一起克隆，可直接打开各章的源码链接。教程里的工程可以独立搭建。
-- **主线**使用 Java 17、Spring Boot、MyBatis-Plus、JdbcTemplate、H2、Next.js、React 和 TypeScript。简化为单模块后端、每场六座、每单一座、整数积分、手动取消。原版多座位、超时关单、缓存和排队的做法在对应章节对照。这里的登录和内存数据库配置仅供本地学习。
+- **主线**使用 Java 21、Spring Boot、MyBatis-Plus、JdbcTemplate、H2、Next.js、React 和 TypeScript。简化为单模块后端、每场六座、每单一座、整数积分、手动取消。原版多座位、超时关单、缓存和排队的做法在对应章节对照。这里的登录和内存数据库配置仅供本地学习。
 - **进阶实验**需要 Docker。第 15 章在独立 Redis 容器验证锁。第 16 章由 Java 支付事务写发件箱，再由你手动投递、消费和更新回执。未启动这些容器时，前 14 章仍可完整练习。
 
 ## 卡住时从哪查

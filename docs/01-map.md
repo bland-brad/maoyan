@@ -10,19 +10,26 @@
 
 ## 准备三个终端
 
-下面使用 macOS 的 zsh。每个终端先执行第一行。A 跑后端，B 跑前端，C 用来发请求。每章默认从仓库根目录执行，括号里的 `cd` 只在那条命令里生效。
+下面使用 macOS 的 zsh。仓库根目录的 [mise.toml](../mise.toml) 固定了 JDK、Maven 和 Node.js 的版本，npm 随 Node.js 提供。如果还没安装 mise，可用 Homebrew 执行 `brew install mise`。首次使用时，在一个终端安装项目所需的工具。
 
 ```bash
 cd ~/dev/maoyan
-pwd
-ls -a
+mise install
+```
+
+A 跑后端，B 跑前端，C 用来发请求。若 zsh 尚未启用 mise，在每个终端先执行一次 `eval "$(mise activate zsh)"`。三个终端都从仓库根目录开始，后续各章括号里的 `cd` 只在那条命令里生效。
+
+```bash
+cd ~/dev/maoyan
 java -version
 mvn -version
 node -v
 npm -v
 ```
 
-用 JDK 17，确认 Maven 输出中的 Java 也是 17。示例环境是 Maven 3.10、Node 24、npm 11。Mac 上安装了多个 JDK 时，可以在 A 中用 `export JAVA_HOME=$(/usr/libexec/java_home -v 17)` 再检查。若系统找不到该版本，先安装 JDK 17 或在 IDE 里选对 SDK。初次运行 Maven 和 npm 需要能下载依赖。
+检查 `java -version` 和 `mvn -version` 里的 Java 版本，两处都应为 21。Maven 应为 3.9.16，Node.js 为 24.23.0，npm 为 11.x。首次构建时，Maven 和 npm 还需要下载项目依赖。
+
+如果 Maven 仍使用其他 JDK，运行 `mise exec -- mvn -version` 对照检查。使用 IDE 时，项目 SDK 和 Maven 运行用的 JDK 都选 21，可用 `mise where java` 查看路径。
 
 原项目在 `_references/Maoyan-Movie-System/`，本书链接指向本地快照。保留它原来的样子。若想观察已经跑起来的原版，优先用已有依赖的 `~/dev/favorites/Maoyan-Movie-System/`，本书练习不依赖那个目录。
 
