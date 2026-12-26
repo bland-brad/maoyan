@@ -1,0 +1,47 @@
+body {
+  background-color: #f5f5f5;
+  font-family: sans-serif;
+  padding: 30px;
+}
+
+header {
+  color: #e53935;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.buy-button {
+  background-color: #e53935;
+  color: white;
+  font-size: 16px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.buy-button:hover {
+  background-color: #c62828;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  max-width: 840px;
+}
+
+.movie-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.movie-card small {
+  color: #666;
+}
+
+.movie-card h2 {
+  margin: 8px 0 20px;
+  font-size: 20px;
+}
